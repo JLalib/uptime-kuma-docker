@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+    # Para exponer solo en localhost:
+    # ports:
+    #   - "127.0.0.1:3001:3001"
+    # Límites de recursos opcionales:
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 512M
+    #     reservations:
+    #       memory: 128M
